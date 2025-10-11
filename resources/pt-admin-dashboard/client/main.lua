@@ -1,0 +1,17 @@
+RegisterNetEvent('pt-admin-dashboard:open')
+AddEventHandler('pt-admin-dashboard:open', function()
+    SetNuiFocus(true, true)
+    SendNUIMessage({ action = 'show' })
+    TriggerServerEvent('pt-admin-dashboard:register')
+end)
+
+RegisterNetEvent('pt-admin-dashboard:alert')
+AddEventHandler('pt-admin-dashboard:alert', function(type, message)
+    SendNUIMessage({ action = 'alert', type = type, message = message })
+end)
+
+RegisterNUICallback('close', function(_, cb)
+    SetNuiFocus(false, false)
+    TriggerServerEvent('pt-admin-dashboard:unregister')
+    cb('ok')
+end)

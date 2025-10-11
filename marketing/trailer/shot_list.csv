@@ -1,0 +1,10 @@
+ordem,label,local,acao,duracao_seg
+1,Cidade,Legion Square,Pan suave da cidade com tráfego,8
+2,Hospital,Hospital Pillbox,Equipa EMS a responder a ocorrência,7
+3,Polícia,MRPD,Viatura policial em patrulha / sirenes,7
+4,Comércio,Burgershot,Atendimento ao cliente / preparação,7
+5,Justiça & Suporte,Tribunal/Escritório,Interação no painel/admin / notificações,6
+6,Inventário & Anti-Dupe,Armazém,Jogador a gerir inventário / troca segura,6
+7,Anti-cheat,Centro/Evento,Mensagem de bloqueio/log no Discord (simulado),6
+8,Otimizações & FPS,Rua,Ativar comando /fps e mostrar fluidez,6
+9,Logística & Trabalhos,Porto/Aeroporto,Cena de camiões / carga,8

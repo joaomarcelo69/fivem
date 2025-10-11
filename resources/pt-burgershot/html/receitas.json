@@ -1,0 +1,5 @@
+[
+  {"nome": "burger", "ingredientes": ["pao", "carne", "alface", "queijo"], "tempo": 10},
+  {"nome": "batatas", "ingredientes": ["batata"], "tempo": 5},
+  {"nome": "sumo", "ingredientes": ["laranja"], "tempo": 4}
+]

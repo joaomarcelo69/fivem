@@ -1,0 +1,10 @@
+body { background: #181c20; color: #fff; font-family: Arial, sans-serif; }
+#dashboard { max-width: 600px; margin: 40px auto; background: #23272b; padding: 30px; border-radius: 10px; box-shadow: 0 0 20px #0008; }
+h1 { text-align: center; }
+#alerts { margin: 20px 0; }
+.alert { padding: 10px; border-radius: 5px; margin-bottom: 10px; }
+.alert.info { background: #2196f3; }
+.alert.warning { background: #ff9800; }
+.alert.error { background: #f44336; }
+button { background: #2196f3; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+button:hover { background: #1976d2; }

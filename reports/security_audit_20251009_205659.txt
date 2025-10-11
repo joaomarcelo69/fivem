@@ -1,0 +1,47 @@
+=== ENSURE VALIDATION REPORT ===
+Total ensures: 47
+Found: 47
+Missing: 0
+
+=== EVENT SCAN REPORT ===
+-- Pattern: RegisterNetEvent\(['"]esx[:_]
+(none)
+
+-- Pattern: RegisterServerEvent\(['"]esx[:_]
+(none)
+
+-- Pattern: AddEventHandler\(['"]esx[:_]
+(none)
+
+-- Pattern: TriggerServerEvent\(['"]esx[:_]
+(none)
+
+-- Pattern: TriggerEvent\(['"]esx[:_]
+fxserver/alpine/opt/cfx-server/citizen/system_resources/monitor/docs/events.md:38:TriggerEvent('esx:getSharedObject', function(obj) ESX = obj end)
+(none)
+
+-- Potentially sensitive natives (server) --
+resources/pt-vehicle-system/client/logistics.lua:45:        SetEntityInvincible(npc, true)
+resources/pt-vehicle-system/client/main.lua:25:        SetEntityInvincible(npc, true)
+resources/pt-vehicle-system/client/main.lua:59:            SetEntityInvincible(npc, true)
+resources/pt-vehicle-system/client/main.lua:150:        SetEntityInvincible(vehicle, true)
+resources/pt-npcs/client.lua:40:  SetEntityInvincible(ped, true)
+fxserver/resources/oxmysql/node_modules/.pnpm/@citizenfx+server@2.0.5132-1/node_modules/@citizenfx/server/natives_server.d.ts:839:declare function GiveWeaponToPed(ped: number, weaponHash: string | number, ammoCount: number, isHidden: boolean, bForceInHand: boolean): void;
+fxserver/resources/oxmysql/node_modules/@citizenfx/server/natives_server.d.ts:839:declare function GiveWeaponToPed(ped: number, weaponHash: string | number, ammoCount: number, isHidden: boolean, bForceInHand: boolean): void;
+fxserver/resources/screenshot-basic/node_modules/@citizenfx/client/natives_universal.d.ts:371:declare function AddExplosion(x: number, y: number, z: number, explosionType: number, damageScale: number, isAudible: boolean, isInvisible: boolean, cameraShake: number): void;
+fxserver/resources/screenshot-basic/node_modules/@citizenfx/client/natives_universal.d.ts:373:declare function AddExplosionWithUserVfx(x: number, y: number, z: number, explosionType: number, explosionFx: string | number, damageScale: number, isAudible: boolean, isInvisible: boolean, cameraShake: number): void;
+fxserver/resources/screenshot-basic/node_modules/@citizenfx/client/natives_universal.d.ts:12940:declare function GiveWeaponToPed(ped: number, weaponHash: string | number, ammoCount: number, isHidden: boolean, equipNow: boolean): void;
+fxserver/resources/screenshot-basic/node_modules/@citizenfx/client/natives_universal.d.ts:29144:declare function SetEntityInvincible(entity: number, toggle: boolean): void;
+fxserver/resources/screenshot-basic/node_modules/@citizenfx/server/natives_server.d.ts:681:declare function GiveWeaponToPed(ped: number, weaponHash: string | number, ammoCount: number, isHidden: boolean, equipNow: boolean): void;
+fxserver/resources/pt-npcs/client.lua:40:  SetEntityInvincible(ped, true)
+fxserver/alpine/opt/cfx-server/citizen/scripting/v8/natives_server.d.ts:1826:declare function GiveWeaponToPed(ped: number, weaponHash: string | number, ammoCount: number, isHidden: boolean, bForceInHand: boolean): void;
+fxserver/alpine/opt/cfx-server/citizen/scripting/v8/natives_server.js:2224:global.GiveWeaponToPed = function (ped, weaponHash, ammoCount, isHidden, bForceInHand) {
+fxserver/alpine/opt/cfx-server/citizen/scripting/lua/natives_server.lua:1804:function Global.GiveWeaponToPed(ped, weaponHash, ammoCount, isHidden, bForceInHand)
+fxserver/alpine/opt/cfx-server/citizen/system_resources/monitor/resource/menu/client/cl_player_mode.lua:46:    SetEntityInvincible(PlayerPedId(), enabled)
+fxserver/alpine/opt/cfx-server/citizen/system_resources/monitor/resource/menu/client/cl_player_mode.lua:71:        SetEntityInvincible(ped, true)
+fxserver/alpine/opt/cfx-server/citizen/system_resources/monitor/resource/menu/client/cl_player_mode.lua:104:                SetEntityInvincible(ped, false)
+fxserver/alpine/opt/cfx-server/citizen/system_resources/monitor/resource/menu/client/cl_player_mode.lua:122:        SetEntityInvincible(ped, false)
+fxserver/alpine/opt/cfx-server/citizen/system_resources/monitor/resource/menu/client/cl_player_mode.lua:138:    SetEntityInvincible(ped, enabled)
+fxserver/alpine/opt/cfx-server/citizen/system_resources/monitor/resource/menu/client/cl_player_mode.lua:273:    --which disables the SetEntityInvincible(true)
+fxserver/alpine/opt/cfx-server/citizen/system_resources/monitor/resource/menu/client/cl_main_page.lua:97:    GiveWeaponToPed(PlayerPedId(), weapon, 500, false, true)
+(none)

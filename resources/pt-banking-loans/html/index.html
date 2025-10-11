@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Bancário Português - Empréstimos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app" style="display: none;">
+        <!-- Header do Banco -->
+        <div class="bank-header">
+            <div class="bank-logo">
+                <i class="fas fa-university"></i>
+                <h1 id="bankName">Banco Português</h1>
+            </div>
+            <div class="bank-info">
+                <span id="bankCode">PT</span>
+                <button class="close-btn" onclick="closeBankMenu()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navegação -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="overview">
+                <i class="fas fa-chart-line"></i> Visão Geral
+            </button>
+            <button class="nav-tab" data-tab="new-loan">
+                <i class="fas fa-plus-circle"></i> Novo Empréstimo
+            </button>
+            <button class="nav-tab" data-tab="my-loans">
+                <i class="fas fa-list"></i> Meus Empréstimos
+            </button>
+            <button class="nav-tab" data-tab="calculator">
+                <i class="fas fa-calculator"></i> Simulador
+            </button>
+        </div>
+
+        <!-- Conteúdo das Abas -->
+        <div class="tab-content">
+            <!-- Visão Geral -->
+            <div id="overview" class="tab-panel active">
+                <div class="overview-grid">
+                    <div class="credit-score-card">
+                        <div class="card-header">
+                            <i class="fas fa-star"></i>
+                            <h3>Credit Score</h3>
+                        </div>
+                        <div class="credit-display">
+                            <div class="score-number" id="creditScore">650</div>
+                            <div class="score-rating" id="creditRating">Bom</div>
+                            <div class="score-bar">
+                                <div class="score-fill" id="scoreFill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="loan-summary-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-pie"></i>
+                            <h3>Resumo de Empréstimos</h3>
+                        </div>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="label">Empréstimos Ativos</span>
+                                <span class="value" id="activeLoans">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Dívida Total</span>
+                                <span class="value" id="totalDebt">€0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Prestação Mensal</span>
+                                <span class="value" id="monthlyPayment">€0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bank-offers-card">
+                        <div class="card-header">
+                            <i class="fas fa-gift"></i>
+                            <h3>Ofertas Especiais</h3>
+                        </div>
+                        <div class="offers-list" id="bankOffers">
+                            <!-- Ofertas serão inseridas dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Novo Empréstimo -->
+            <div id="new-loan" class="tab-panel">
+                <div class="loan-form">
+                    <h2>Pedido de Empréstimo</h2>
+                    
+                    <div class="form-group">
+                        <label for="loanType">Tipo de Empréstimo</label>
+                        <select id="loanType" required>
+                            <option value="">Selecione o tipo</option>
+                            <option value="personal">Crédito Pessoal</option>
+                            <option value="mortgage">Crédito Habitação</option>
+                            <option value="business">Crédito Empresarial</option>
+                            <option value="vehicle">Crédito Automóvel</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="loanAmount">Valor do Empréstimo (€)</label>
+                            <input type="number" id="loanAmount" min="1000" max="1000000" step="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loanTerm">Prazo (meses)</label>
+                            <select id="loanTerm" required>
+                                <option value="">Selecione o prazo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanPurpose">Finalidade do Empréstimo</label>
+                        <textarea id="loanPurpose" rows="3" placeholder="Descreva brevemente o propósito do empréstimo..."></textarea>
+                    </div>
+
+                    <!-- Campos específicos por tipo -->
+                    <div id="mortgageFields" class="conditional-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="propertyValue">Valor da Propriedade (€)</label>
+                            <input type="number" id="propertyValue" min="50000" step="1000">
+                        </div>
+                    </div>
+
+                    <div id="vehicleFields" class="conditional-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="vehicleValue">Valor do Veículo (€)</label>
+                            <input type="number" id="vehicleValue" min="5000" step="500">
+                        </div>
+                    </div>
+
+                    <div id="businessFields" class="conditional-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="businessType">Tipo de Negócio</label>
+                            <input type="text" id="businessType" placeholder="ex: Restaurante, Loja, Serviços...">
+                        </div>
+                    </div>
+
+                    <!-- Simulação de Prestação -->
+                    <div class="simulation-box">
+                        <h3><i class="fas fa-calculator"></i> Simulação</h3>
+                        <div class="simulation-result">
+                            <div class="sim-item">
+                                <span>Taxa de Juro:</span>
+                                <span id="simInterestRate">-</span>
+                            </div>
+                            <div class="sim-item">
+                                <span>Prestação Mensal:</span>
+                                <span id="simMonthlyPayment">€-</span>
+                            </div>
+                            <div class="sim-item">
+                                <span>Total a Pagar:</span>
+                                <span id="simTotalPayment">€-</span>
+                            </div>
+                            <div class="sim-item">
+                                <span>Total de Juros:</span>
+                                <span id="simTotalInterest">€-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="clearLoanForm()">Limpar</button>
+                        <button type="button" class="btn-primary" onclick="submitLoanApplication()">
+                            <i class="fas fa-paper-plane"></i> Submeter Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meus Empréstimos -->
+            <div id="my-loans" class="tab-panel">
+                <div class="loans-container">
+                    <h2>Os Meus Empréstimos</h2>
+                    <div id="loansList">
+                        <!-- Empréstimos serão inseridos dinamicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculadora -->
+            <div id="calculator" class="tab-panel">
+                <div class="calculator-container">
+                    <h2>Simulador de Empréstimos</h2>
+                    
+                    <div class="calc-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="calcAmount">Valor (€)</label>
+                                <input type="number" id="calcAmount" min="1000" max="1000000" step="100" value="50000">
+                            </div>
+                            <div class="form-group">
+                                <label for="calcRate">Taxa Anual (%)</label>
+                                <input type="number" id="calcRate" min="1" max="20" step="0.1" value="6.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="calcTerm">Prazo (anos)</label>
+                                <input type="number" id="calcTerm" min="1" max="40" step="1" value="10">
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary" onclick="calculateLoan()">
+                            <i class="fas fa-calculator"></i> Calcular
+                        </button>
+                    </div>
+
+                    <div class="calc-results" id="calcResults">
+                        <!-- Resultados serão inseridos dinamicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

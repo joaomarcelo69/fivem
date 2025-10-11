@@ -1,0 +1,5 @@
+[
+  {"nome": "bacalhau", "ingredientes": ["bacalhau", "batata", "azeite"], "tempo": 12},
+  {"nome": "caldoverde", "ingredientes": ["couve", "batata", "chouriço"], "tempo": 8},
+  {"nome": "bifana", "ingredientes": ["pao", "carne_de_porco"], "tempo": 7}
+]

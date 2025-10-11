@@ -30,6 +30,13 @@ end
 QBCore.Functions.SetField = SetField
 exports('SetField', SetField)
 
+-- Export GetCoreObject for compatibility
+local function GetCoreObject()
+    return QBCore
+end
+
+exports('GetCoreObject', GetCoreObject)
+
 -- Single add job function which should only be used if you planning on adding a single job
 local function AddJob(jobName, job)
     if type(jobName) ~= 'string' then
@@ -334,3 +341,10 @@ local function ExploitBan(playerId, origin)
 end
 
 exports('ExploitBan', ExploitBan)
+
+-- Export GetCoreObject for compatibility
+local function GetCoreObject()
+    return QBCore
+end
+
+exports('GetCoreObject', GetCoreObject)

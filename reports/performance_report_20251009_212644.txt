@@ -1,0 +1,120 @@
+=== PERFORMANCE REPORT ===
+Generated: Thu Oct  9 21:26:44 UTC 2025
+
+-- fx_start.log --
+(no hitch warnings)
+
+[38;5;83m[           resources] [0m[0mStarted resource qb-core
+[38;5;83m[           resources] [0m[0mStarted resource qb-weapons
+[38;5;83m[           resources] [0m[0mStarted resource qb-inventory
+[38;5;83m[           resources] [0m[0mStarted resource qb-phone
+[38;5;83m[           resources] [0m[0mStarted resource pt_core
+[38;5;83m[           resources] [0m[0mStarted resource pt-jobs
+[38;5;83m[           resources] [0m[0mStarted resource pt-police
+[38;5;83m[           resources] [0m[0mStarted resource pt-hospital
+[38;5;83m[           resources] [0m[0mStarted resource pt-shops
+[38;5;83m[           resources] [0m[0mStarted resource pt-shops-trigger
+[38;5;83m[           resources] [0m[0mStarted resource smoke_tests
+[38;5;83m[           resources] [0m[0mStarted resource smoke_check
+
+-- fx_start_clean.log --
+[38;5;73m[ citizen-server-impl] [0m[97mserver thread hitch warning: timer interval of 240 milliseconds
+
+[38;5;83m[           resources] [0m[0mStarted resource oxmysql (1 warning)
+[38;5;83m[           resources] [0m[0mStarted resource qb-core
+[38;5;83m[           resources] [0m[0mStarted resource qb-weapons
+[38;5;83m[           resources] [0m[0mStarted resource qb-inventory
+[38;5;83m[           resources] [0m[0mStarted resource qb-phone
+[38;5;83m[           resources] [0m[0mStarted resource pt-inventory-compat
+[38;5;83m[           resources] [0m[0mStarted resource pt_core
+[38;5;83m[           resources] [0m[0mStarted resource pt-jobs
+[38;5;83m[           resources] [0m[0mStarted resource pt-police
+[38;5;83m[           resources] [0m[0mStarted resource pt-hospital
+[38;5;83m[           resources] [0m[0mStarted resource pt-shops
+[38;5;83m[           resources] [0m[0mStarted resource pt-shops-trigger
+[38;5;83m[           resources] [0m[0mStarted resource pt-npcs
+[38;5;83m[           resources] [0m[0mStarted resource smoke_tests
+[38;5;83m[           resources] [0m[0mStarted resource smoke_check
+
+-- fx_start_last100.log --
+(no hitch warnings)
+
+[38;5;83m[           resources] [0m[0mStarted resource pt_core
+[38;5;83m[           resources] [0m[0mStarted resource oxmysql
+[38;5;83m[           resources] [0m[0mStarted resource qb-core
+[38;5;83m[           resources] [0m[0mStarted resource qb-phone
+[38;5;83m[           resources] [0m[0mStarted resource pt-jobs
+[38;5;83m[           resources] [0m[0mStarted resource pt-police
+[38;5;83m[           resources] [0m[0mStarted resource pt-hospital
+
+-- fxserver_run.log --
+(no hitch warnings)
+
+
+-- fxserver_run_clean.log --
+(no hitch warnings)
+
+
+-- fxserver_run_clean_full.log --
+(no hitch warnings)
+
+
+-- fxserver_run_clean_full2.log --
+(no hitch warnings)
+
+
+-- fxserver/run.log --
+(no hitch warnings)
+
+[38;5;83m[           resources] [0m[0mStarted resource oxmysql (2 warnings)
+[38;5;83m[           resources] [0m[0mStarted resource qb-core
+[38;5;83m[           resources] [0m[0mStarted resource qb-weapons
+[38;5;83m[           resources] [0m[0mStarted resource qb-inventory
+[38;5;83m[           resources] [0m[0mStarted resource qb-phone
+[38;5;83m[           resources] [0m[0mStarted resource pt-inventory-compat
+[38;5;83m[           resources] [0m[0mStarted resource pt-fisco
+[38;5;83m[           resources] [0m[0mStarted resource pt_core
+[38;5;83m[           resources] [0m[0mStarted resource pt-jobs
+[38;5;83m[           resources] [0m[0mStarted resource pt-police
+[38;5;83m[           resources] [0m[0mStarted resource pt-vehicle-docs
+[38;5;83m[           resources] [0m[0mStarted resource pt-hospital
+[38;5;83m[           resources] [0m[0mStarted resource pt-shops
+[38;5;83m[           resources] [0m[0mStarted resource pt-shops-trigger
+[38;5;83m[           resources] [0m[0mStarted resource pt-npcs
+[38;5;83m[           resources] [0m[0mStarted resource pt-placas
+[38;5;83m[           resources] [0m[0mStarted resource pt-multas
+[38;5;83m[           resources] [0m[0mStarted resource pt-jobmenu
+[38;5;83m[           resources] [0m[0mStarted resource pt-commerce
+[38;5;83m[           resources] [0m[0mStarted resource pt-furniture
+[38;5;83m[           resources] [0m[0mStarted resource pt-housing
+[38;5;83m[           resources] [0m[0mStarted resource pt-iconshot
+[38;5;83m[           resources] [0m[0mStarted resource pt-dispatch
+[38;5;83m[           resources] [0m[0mStarted resource pt-activities
+[38;5;83m[           resources] [0m[0mStarted resource pt-speedcams
+[38;5;83m[           resources] [0m[0mStarted resource pt-tolls
+[38;5;83m[           resources] [0m[0mStarted resource pt-patrols
+[38;5;83m[           resources] [0m[0mStarted resource pt-inspections
+[38;5;83m[           resources] [0m[0mStarted resource pt-firefighters
+[38;5;83m[           resources] [0m[0mStarted resource smoke_tests
+[38;5;83m[           resources] [0m[0mStarted resource smoke_check
+[38;5;83m[           resources] [0m[0mStarted resource pt-health
+
+Recent hitch counts:
+fx_start.log: 0
+fx_start_clean.log: 1
+fx_start_last100.log: 0
+fxserver_run.log: 0
+fxserver_run_clean.log: 0
+fxserver_run_clean_full.log: 0
+fxserver_run_clean_full2.log: 0
+fxserver/run.log: 0
+
+Recent restarts:
+fx_start.log: 12
+fx_start_clean.log: 15
+fx_start_last100.log: 7
+fxserver_run.log: 0
+fxserver_run_clean.log: 0
+fxserver_run_clean_full.log: 0
+fxserver_run_clean_full2.log: 0
+fxserver/run.log: 32

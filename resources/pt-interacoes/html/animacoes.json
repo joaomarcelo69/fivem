@@ -1,0 +1,10 @@
+[
+  {"label": "Apontar", "dict": "anim@mp_point", "anim": "task_mp_pointing", "key": "B"},
+  {"label": "Cruzar os Braços", "dict": "amb@world_human_hang_out_street@male_b@idle_a", "anim": "idle_a", "key": "X"},
+  {"label": "Assobiar", "dict": "rcmnigel1c", "anim": "hailing_whistle_waive_a", "key": "Z"},
+  {"label": "Levantar os Braços", "dict": "random@arrests@busted", "anim": "idle_a", "key": "G"},
+  {"label": "Pensar", "dict": "anim@amb@casino@hangout@ped_male@stand@02b@idles", "anim": "idle_a", "key": "H"},
+  {"label": "Dançar", "dict": "anim@amb@nightclub@dancers@club_ambientpeds@", "anim": "mi-hi_amb_club_13_v2_male^6", "key": "K"},
+  {"label": "Interação: Aperto de Mão", "dict": "mp_ped_interaction", "anim": "handshake_guy_a", "key": "L"},
+  {"label": "Interação: Abraço", "dict": "mp_ped_interaction", "anim": "kisses_guy_a", "key": "J"}
+]

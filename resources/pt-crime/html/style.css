@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; background: #181818; color: #fff; }
+#crime-menu { max-width: 440px; margin: 60px auto; background: #232323; border-radius: 10px; box-shadow: 0 2px 12px #0008; padding: 32px; text-align: center; }
+h1 { color: #a22; margin-bottom: 24px; }
+#orgs, #crimes { margin-bottom: 22px; }
+.menu-btn { background: #a22; color: #fff; border: none; border-radius: 6px; padding: 12px 22px; font-size: 1.1em; cursor: pointer; transition: background 0.2s; margin: 4px; }
+.menu-btn:hover { background: #d33; }
+#fechar { background: #444; color: #fff; border: none; border-radius: 6px; padding: 10px 22px; font-size: 1em; cursor: pointer; margin-top: 18px; }

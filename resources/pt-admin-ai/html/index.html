@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA - Assistente de IA Administrativo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app" style="display: none;">
+        <div class="aria-container">
+            <!-- Header da ARIA -->
+            <div class="aria-header">
+                <div class="aria-avatar">
+                    <div class="avatar-circle">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="pulse-ring"></div>
+                </div>
+                <div class="aria-info">
+                    <h2>ARIA</h2>
+                    <p>Assistente de Roleplay e Integração Automática</p>
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Online</span>
+                    </div>
+                </div>
+                <button class="close-btn" onclick="closeInterface()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Área de Conversa -->
+            <div class="conversation-area">
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Mensagens serão inseridas dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Área de Ações -->
+            <div class="actions-area" id="actionsArea" style="display: none;">
+                <div class="action-buttons">
+                    <button class="action-btn success" onclick="markResolved()">
+                        <i class="fas fa-check"></i>
+                        Problema Resolvido
+                    </button>
+                    <button class="action-btn warning" onclick="requestAdminHelp()">
+                        <i class="fas fa-user-tie"></i>
+                        Falar com Admin
+                    </button>
+                    <button class="action-btn danger" onclick="reportFalsePositive()">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Não Funcionou
+                    </button>
+                </div>
+            </div>
+
+            <!-- Informações Adicionais -->
+            <div class="info-panel" id="infoPanel" style="display: none;">
+                <div class="info-content">
+                    <h3><i class="fas fa-lightbulb"></i> Dicas Úteis</h3>
+                    <div id="tipsContent">
+                        <!-- Dicas serão inseridas dinamicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="aria-footer">
+                <div class="session-info">
+                    <span id="sessionId">Sessão: -</span>
+                    <span id="timestamp">-</span>
+                </div>
+                <div class="confidence-meter">
+                    <label>Confiança:</label>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <span id="confidenceText">-%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Escalação -->
+        <div class="modal-overlay" id="escalationModal" style="display: none;">
+            <div class="modal-content">
+                <h3><i class="fas fa-headset"></i> Contactar Administrador</h3>
+                <p>Descreva brevemente o que ainda não foi resolvido:</p>
+                <textarea id="escalationReason" placeholder="Ex: O problema continua a persistir..." maxlength="500"></textarea>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeEscalationModal()">Cancelar</button>
+                    <button class="btn-primary" onclick="submitEscalation()">Enviar para Admin</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicador de Processamento -->
+        <div class="processing-indicator" id="processingIndicator" style="display: none;">
+            <div class="processing-content">
+                <div class="spinner"></div>
+                <p>ARIA está a analisar o seu problema...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

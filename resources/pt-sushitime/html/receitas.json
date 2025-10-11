@@ -1,0 +1,5 @@
+[
+  {"nome": "sushi", "ingredientes": ["arroz", "peixe", "alga"], "tempo": 10},
+  {"nome": "sashimi", "ingredientes": ["peixe"], "tempo": 6},
+  {"nome": "tempura", "ingredientes": ["camarão", "farinha"], "tempo": 8}
+]
