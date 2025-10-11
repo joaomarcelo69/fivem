@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS `items` (
 CREATE TABLE IF NOT EXISTS `inventory_items` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `inventory_id` VARCHAR(128) NOT NULL,
+  `inventory_name` VARCHAR(50) NOT NULL DEFAULT 'default',
   `item` VARCHAR(128) NOT NULL,
   `count` INT DEFAULT 0,
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
