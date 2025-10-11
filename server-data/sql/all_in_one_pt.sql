@@ -210,3 +210,56 @@ WHERE (inventory_id IS NULL OR item IS NULL);
 -- Add unique composite key for upsert logic
 ALTER TABLE inventory_items
   ADD UNIQUE KEY IF NOT EXISTS uniq_inventory_item (inventory_id, item);
+
+-- =============== NOVOS SISTEMAS ===============
+
+-- Tabela para registo de missões de transporte de valores
+CREATE TABLE IF NOT EXISTS value_transports (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  pickup VARCHAR(128),
+  dropoff VARCHAR(128),
+  value INT,
+  status VARCHAR(32),
+  started_by VARCHAR(64),
+  contract_vip TINYINT DEFAULT 0,
+  started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Tabela para registo de assaltos às carrinhas de valores
+CREATE TABLE IF NOT EXISTS value_assaults (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  transport_id INT,
+  assailant VARCHAR(64),
+  reward INT,
+  result VARCHAR(32),
+  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Tabela para registo de contratos VIP de transporte de valores
+CREATE TABLE IF NOT EXISTS value_contracts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  client VARCHAR(128),
+  value INT,
+  status VARCHAR(32),
+  assigned_to VARCHAR(64),
+  started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Tabela para registo de reputação dos jogadores na empresa de valores
+CREATE TABLE IF NOT EXISTS value_reputation (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  citizenid VARCHAR(64),
+  reputation INT,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Tabela para logs do anti-cheat
+CREATE TABLE IF NOT EXISTS anticheat_logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(128),
+  steam_id VARCHAR(128),
+  license VARCHAR(128),
+  detection_type VARCHAR(64),
+  value TEXT,
+  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

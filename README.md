@@ -41,7 +41,7 @@ cd fxserver
 - ✅ **oxmysql** - Base de dados MySQL
 - ✅ **MariaDB** - Container automático
 
-### **Recursos Portugueses (37 total)**
+### **Recursos Portugueses (39 total)**
 - 🇵🇹 **pt-shops** - Lojas portuguesas
 - 🚓 **pt-police** - Polícia PSP/GNR
 - 🚑 **pt-hospital** - Hospital português  
@@ -57,6 +57,8 @@ cd fxserver
 - 📡 **pt-dispatch** - Central 112
 - 👮 **pt-patrols** - Patrulhas
 - 🔍 **pt-inspections** - Inspeções
+- 🚛 **pt-valuetransport** - Transporte de valores
+- 🛡️ **pt-anticheat** - Anti-cheat robusto
 - E muito mais...
 
 ### **Funcionalidades Especiais**
