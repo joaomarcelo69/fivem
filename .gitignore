@@ -1,0 +1,21 @@
+# Artefatos baixados
+FXServer/
+FXServer.exe
+run.sh
+cache/
+logs/
+
+data/
+
+# Arquivos temporários
+*.log
+*.tmp
+*.tar.xz
+*.zip
+.DS_Store
+
+# Ambiente
+.env
+
+# Backups e temporários locais
+_backup_resources_*/

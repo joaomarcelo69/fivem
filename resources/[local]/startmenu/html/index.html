@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu Inicial Lusitano</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="hidden">
+      <div class="backdrop">
+        <div class="overlay"></div>
+      </div>
+      <main class="menu">
+        <header class="menu__header">
+          <div class="branding">
+            <span class="branding__badge">RP Lusitano</span>
+            <h1 class="branding__title" id="menu-title">Lusitano Roleplay</h1>
+            <p class="branding__subtitle" id="menu-subtitle">Portugal em cada detalhe.</p>
+          </div>
+          <p class="menu__tagline" id="menu-tagline">
+            Economia nacional autêntica, serviços públicos e empregos portugueses.
+          </p>
+          <div class="highlights" id="menu-highlights"></div>
+        </header>
+        <section class="menu__actions" id="menu-buttons"></section>
+        <footer class="menu__footer">
+          <span id="menu-hint">Prima F1 para reabrir o menu inicial.</span>
+        </footer>
+      </main>
+      <div class="toast" id="menu-toast"></div>
+    </div>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

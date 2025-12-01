@@ -1,0 +1,261 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  color: #f8f8f8;
+  overflow: hidden;
+  background: transparent;
+}
+
+#app.hidden {
+  display: none;
+}
+
+#app {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(16, 24, 48, 0.92), rgba(128, 40, 24, 0.88));
+  overflow: hidden;
+}
+
+.backdrop::before,
+.backdrop::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+}
+
+.backdrop::before {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(246, 183, 60, 0.9), rgba(246, 183, 60, 0));
+  top: -120px;
+  right: -80px;
+}
+
+.backdrop::after {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(46, 160, 200, 0.85), rgba(46, 160, 200, 0));
+  bottom: -140px;
+  left: -60px;
+}
+
+.menu {
+  position: relative;
+  z-index: 2;
+  width: min(960px, 90vw);
+  max-height: 90vh;
+  padding: 48px;
+  border-radius: 32px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 32px;
+  background: rgba(10, 14, 24, 0.72);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+
+.menu__header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.branding {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.branding__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(246, 183, 60, 0.18);
+  color: #f6b73c;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+}
+
+.branding__title {
+  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.branding__subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.menu__tagline {
+  font-size: 1.05rem;
+  color: rgba(240, 240, 240, 0.85);
+  max-width: 720px;
+}
+
+.highlights {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.highlight-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.highlight-card span {
+  font-size: 1.2rem;
+}
+
+.menu__actions {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: rgba(18, 22, 36, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(246, 183, 60, 0.45), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.menu-button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(246, 183, 60, 0.7);
+  box-shadow: 0 18px 48px rgba(10, 12, 22, 0.55);
+}
+
+.menu-button:hover::after {
+  opacity: 1;
+}
+
+.menu-button__content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1;
+}
+
+.menu-button__label {
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+.menu-button__description {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+}
+
+.menu-button__icon {
+  font-size: 1.6rem;
+  opacity: 0.85;
+  z-index: 1;
+}
+
+.menu-button--primary {
+  background: linear-gradient(135deg, rgba(246, 183, 60, 0.9), rgba(220, 118, 28, 0.9));
+  color: #1b1208;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.menu-button--primary .menu-button__description {
+  color: rgba(27, 18, 8, 0.72);
+}
+
+.menu-button--primary::after {
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.45), transparent 60%);
+}
+
+.menu__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.toast {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: rgba(10, 12, 24, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 900px) {
+  .menu {
+    padding: 32px 24px;
+    border-radius: 24px;
+    gap: 24px;
+  }
+
+  .menu__actions {
+    gap: 14px;
+  }
+}

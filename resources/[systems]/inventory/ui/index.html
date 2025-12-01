@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventário Lusitano</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="inventory" class="inventory hidden">
+        <div class="inventory__panel">
+            <header class="inventory__header">
+                <div class="inventory__title">
+                    <h1>Inventário</h1>
+                    <p id="inventory-subtitle">Carregamento leve e informativo.</p>
+                </div>
+                <button id="inventory-close" class="inventory__close" type="button" aria-label="Fechar inventário">&times;</button>
+            </header>
+            <section class="inventory__summary" id="inventory-summary">
+                <div class="summary-card">
+                    <span class="summary-card__label">Peso</span>
+                    <strong class="summary-card__value" id="summary-weight">0 / 0 kg</strong>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-card__label">Espaços</span>
+                    <strong class="summary-card__value" id="summary-slots">0 / 0</strong>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-card__label">Categorias</span>
+                    <strong class="summary-card__value" id="summary-categories">0</strong>
+                </div>
+            </section>
+            <section class="inventory__grid" id="inventory-grid">
+                <div class="inventory__placeholder">
+                    <p>O inventário está vazio. Utilize lojas, trabalhos ou a administração para obter itens.</p>
+                </div>
+            </section>
+            <footer class="inventory__footer">
+                <div class="inventory__legend" id="inventory-legend"></div>
+                <p>💡 Utilize <kbd>Usar</kbd> para aplicar efeitos, ajuste a quantidade antes de <kbd>Largar</kbd>.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
